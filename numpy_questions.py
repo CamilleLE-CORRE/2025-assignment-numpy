@@ -15,6 +15,7 @@ We also ask to respect the pep8 convention: https://pep8.org.
 This will be enforced with `flake8`. You can check that there is no flake8
 errors by calling `flake8` at the root of the repo.
 """
+
 import numpy as np
 
 
@@ -40,7 +41,15 @@ def max_index(X):
     i = 0
     j = 0
 
-    # TODO
+    if not isinstance(X, np.ndarray):       # if not a numpy array
+        raise ValueError("Input must be a numpy array")
+    elif X.ndim != 2:       # if not a 2D array
+        raise ValueError("Input must be a 2D array")
+
+    idx = np.argmax(X)
+    coords = np.unravel_index(idx, X.shape)
+    i = coords[0]
+    j = coords[1]
 
     return i, j
 
@@ -64,4 +73,13 @@ def wallis_product(n_terms):
     """
     # XXX : The n_terms is an int that corresponds to the number of
     # terms in the product. For example 10000.
-    return 0.
+
+    prod = 1
+
+    # if n_terms == 0:
+    #     return prod
+
+    for k in range(1, n_terms + 1):         # for k from 1 to n (included)
+        prod *= ((2*k)/(2*k-1)) * ((2*k)/(2*k+1))
+
+    return prod*2   # because prod is an approximation of pi/2
